@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3331
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.customsclearingpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3331")
+  (:iri-base "https://itonami.cloud/ns/customs-clearing-practice#")
+
+  (class :customs-clearing-practice/ClearanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:customs-clearing-practice/DomainGovernedArtifact])
+    (:primary-key :customs-clearing-practice/entityId)
+    (:required [:customs-clearing-practice/entityId :customs-clearing-practice/declarationNumber :customs-clearing-practice/dutyValueCeiling :customs-clearing-practice/filingTimestamp :customs-clearing-practice/isFiled])
+    (:invariant "forall declaration in ClearanceRecord: declaration.dutyValueCeiling > governor.dutyValueCeiling -> exists audit in AuditLedgerEntry where au")
+    (:meaning "Enforces that no customs declaration exceeding the duty-value ceiling proceeds without human sign-off recorded in the audit ledger."))
+
+  (class :customs-clearing-practice/CargoManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:customs-clearing-practice/DomainGovernedArtifact])
+    (:primary-key :customs-clearing-practice/entityId)
+    (:required [:customs-clearing-practice/entityId :customs-clearing-practice/manifestNumber :customs-clearing-practice/totalWeightKg :customs-clearing-practice/originPort :customs-clearing-practice/destinationPort :customs-clearing-practice/isArchived])
+    (:invariant "forall action in ClearanceActor.proposedActions -> exists governor in CustomsClearingGovernor where governor.supervises(action) == true")
+    (:meaning "Ensures all actions proposed by the ClearanceActor are routed through the CustomsClearingGovernor before execution."))
+
+  (class :customs-clearing-practice/CustomsClearingGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:customs-clearing-practice/DomainGovernedArtifact])
+    (:primary-key :customs-clearing-practice/entityId)
+    (:required [:customs-clearing-practice/entityId :customs-clearing-practice/governorLevel :customs-clearing-practice/signOffRequired :customs-clearing-practice/lastGateTimestamp :customs-clearing-practice/activeGateCount])
+    (:invariant "forall record in ClearanceRecord where record.isFiled == true -> forall manifest in record.cargoManifests: manifest.isArchived == true")
+    (:meaning "Guarantees that every CargoManifest associated with a filed ClearanceRecord is physically archived."))
+
+  (class :customs-clearing-practice/ClearanceActor
+    (:extends [:kotoba/Resource])
+    (:implements [:customs-clearing-practice/DomainGovernedArtifact])
+    (:primary-key :customs-clearing-practice/entityId)
+    (:required [:customs-clearing-practice/entityId :customs-clearing-practice/actorRole :customs-clearing-practice/proposedActionCount :customs-clearing-practice/lastProposalTimestamp :customs-clearing-practice/isSupervised])
+    (:invariant "forall entry in AuditLedgerEntry: entry.chainHash == hash(previousEntry.chainHash + entry.eventType + entry.eventTimestamp)")
+    (:meaning "Maintains the cryptographic integrity of the audit ledger by ensuring each entry links to its predecessor."))
+
+  (class :customs-clearing-practice/FreightForwardingEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:customs-clearing-practice/DomainGovernedArtifact])
+    (:primary-key :customs-clearing-practice/entityId)
+    (:required [:customs-clearing-practice/entityId :customs-clearing-practice/tradingEntityName :customs-clearing-practice/serviceTier :customs-clearing-practice/engagementStart :customs-clearing-practice/isActive])
+    (:invariant "forall record in ClearanceRecord -> exists engagement in FreightForwardingEngagement where engagement.entityId == record.engagement.entityId")
+    (:meaning "Prevents new clearance records from being created against inactive freight forwarding engagements."))
+
+  (class :customs-clearing-practice/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:customs-clearing-practice/DomainGovernedArtifact])
+    (:primary-key :customs-clearing-practice/entityId)
+    (:required [:customs-clearing-practice/entityId :customs-clearing-practice/eventType :customs-clearing-practice/eventTimestamp :customs-clearing-practice/isImmutable :customs-clearing-practice/chainHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing a governance decision, action proposal, or robot execution event."))
+
+  (relation :customs-clearing-practice/clearanceRecordForEngagement
+    (:from :customs-clearing-practice/ClearanceRecord)
+    (:to :customs-clearing-practice/FreightForwardingEngagement)
+    (:foreign-key :customs-clearing-practice/entityId))
+
+  (relation :customs-clearing-practice/cargoManifestInClearanceRecord
+    (:from :customs-clearing-practice/CargoManifest)
+    (:to :customs-clearing-practice/ClearanceRecord)
+    (:foreign-key :customs-clearing-practice/entityId))
+
+  (relation :customs-clearing-practice/governorSupervisesActor
+    (:from :customs-clearing-practice/CustomsClearingGovernor)
+    (:to :customs-clearing-practice/ClearanceActor)
+    (:foreign-key :customs-clearing-practice/entityId))
+
+  (relation :customs-clearing-practice/actorProposedActionForRecord
+    (:from :customs-clearing-practice/ClearanceActor)
+    (:to :customs-clearing-practice/ClearanceRecord)
+    (:foreign-key :customs-clearing-practice/entityId))
+
+  (relation :customs-clearing-practice/auditEntryForGovernorDecision
+    (:from :customs-clearing-practice/AuditLedgerEntry)
+    (:to :customs-clearing-practice/CustomsClearingGovernor)
+    (:foreign-key :customs-clearing-practice/entityId))
+
+  (action :customs-clearing-practice/file-clearance-declaration
+    (:target :customs-clearing-practice/ClearanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files a customs declaration for a clearance record. If the duty value exceeds the registered ceiling, the action is gated and requires human sign-off by the Customs Clearing Govern"))
+
+  (action :customs-clearing-practice/archive-cargo-manifest
+    (:target :customs-clearing-practice/CargoManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers the document-handling robot to physically archive a cargo manifest and update its archival status."))
+
+  (action :customs-clearing-practice/gate-high-risk-action
+    (:target :customs-clearing-practice/CustomsClearingGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates whether a proposed action exceeds the governor's safety-critical threshold and either approves or blocks it, recording the decision in the audit ledger."))
+
+  (action :customs-clearing-practice/propose-clearance-action
+    (:target :customs-clearing-practice/ClearanceActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new action proposal from the clearance actor for governor review, incrementing the actor's proposed action count."))
+
+  (action :customs-clearing-practice/seal-audit-ledger-entry
+    (:target :customs-clearing-practice/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes the chain hash for a new audit ledger entry and seals it as immutable, linking it to the previous entry in the ledger chain."))
+
+)

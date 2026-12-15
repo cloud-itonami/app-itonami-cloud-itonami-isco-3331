@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-333-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3331",
+  "ontologySha256": "9a1be89962d8785e235e191ecae8d412d62653bc1a626d7c384e5099abc544b6",
+  "ontologyMetadataSha256": "c0ee877fc39064ca4f6600b4b4f98ff21159eb9e1e11c4fa0137a0f4a4ae8cd7",
+  "sdkTreeSha256": "5ce7174f95016ab15d6446d220231cfdbbb70bd4296c92444da215994b863e9d",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bcdd088afd15cd311882028f162ea5602ccdc6ab152ac2662bd49ed4217f4010"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9fa1cd38eeadff7fa1f6d68db269d9c283c4e3bfbce5453577ca609019629dbc"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a913bedc8e39ed7f2f37972307fe1c8080c77de9d543c64f5d36c82087cb07bc"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveCargoManifest.ts",
+      "sha256": "108ce9bec39e632f7db2a6e00f17dc17c9b71ce2b7f607b0c7a365f7afe32acb"
+    },
+    {
+      "path": "sdk/ontology/actions/fileClearanceDeclaration.ts",
+      "sha256": "61562087d252b6a4800fff58ee311fc89b6aaca6a597160117a02f098a3cdbb4"
+    },
+    {
+      "path": "sdk/ontology/actions/gateHighRiskAction.ts",
+      "sha256": "b2a353a27e5b5dc78372cff357cb59298f35adca28aba0617f82438989913774"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeClearanceAction.ts",
+      "sha256": "766ebff4e180c78bcf1eaf14a4126caba12145728d4ce457bc67657dab5875ee"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditLedgerEntry.ts",
+      "sha256": "0e1e23741e4551345f83b6aa723e23c1422aea92d06a4241481493b3f617c155"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "819e67170e4375919b5a526b3a12acc3bea553841b92baade9cb2238cd582988"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "740168983b9ffe30bfda6214e1cf0d9fd5d4dba811e1cfa9fc0826ce7c6fc7fa"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "f2cf5f8b79bfa1aa13059ee82af1dcc05b90e859b0377a3e2f91e7764797c36e"
+    },
+    {
+      "path": "sdk/ontology/objects/CargoManifest.ts",
+      "sha256": "e5ba847a21db91e3658c8b9475bb1816f6887b9c3702703702022ee8fe006e7b"
+    },
+    {
+      "path": "sdk/ontology/objects/ClearanceActor.ts",
+      "sha256": "bef6482c5cccb439a4ded41afbaf1e346d8f0259bf8960e262d95e43987222e9"
+    },
+    {
+      "path": "sdk/ontology/objects/ClearanceRecord.ts",
+      "sha256": "5279222408c6bf57b0ea930c639959ea3b1cb638d795b0adbfb945b62db3cb5b"
+    },
+    {
+      "path": "sdk/ontology/objects/CustomsClearingGovernor.ts",
+      "sha256": "b31be11a769245db8e43b762d8f8e3e3ddff9ec9cf92b0f41eea3ce08058c067"
+    },
+    {
+      "path": "sdk/ontology/objects/FreightForwardingEngagement.ts",
+      "sha256": "02b2c62e5e3a7c68eafbcb10cd2c786abd9f8c8ee05ab8b406ba93846253046d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
