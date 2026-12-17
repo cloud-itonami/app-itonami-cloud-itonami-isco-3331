@@ -1,5 +1,3 @@
-export { archiveCargoManifest } from './actions/archiveCargoManifest.js';
-export { fileClearanceDeclaration } from './actions/fileClearanceDeclaration.js';
-export { gateHighRiskAction } from './actions/gateHighRiskAction.js';
-export { proposeClearanceAction } from './actions/proposeClearanceAction.js';
-export { sealAuditLedgerEntry } from './actions/sealAuditLedgerEntry.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
